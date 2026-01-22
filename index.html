@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lovely</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1); /* خلفية وردية جميلة */
+            font-family:fantasy; 
+            overflow: hidden; /* منع التمرير */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+        }
+
+        #text {
+            font-size: 3rem; /* حجم النص */
+            color: rgba(255, 255, 255, 0.746);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0);
+            z-index: 10; /* فوق القلوب */
+            text-align: center;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 4rem; /* حجم القلب */
+            color: #fa1690; /* لون القلب */
+            animation: float 5s infinite ease-in-out; /* حركة الطفو */
+            transform-style: preserve-3d; /* للدوران ثلاثي الأبعاد */
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotateX(0deg) rotateY(0deg) scale(0); /* يبدأ من أسفل */
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                scale: 1;
+            }
+            50% {
+                transform: translateY(50vh) rotateX(180deg) rotateY(180deg) scale(1.2); /* دوران وتكبير */
+            }
+            100% {
+                transform: translateY(-100vh) rotateX(360deg) rotateY(360deg) scale(0); /* يختفي في الأعلى */
+                opacity: 0;
+            }
+        }
+
+        /* للتوافق مع الأحجام الصغيرة (موبايل) */
+        @media (max-width: 768px) {
+            #text {
+                font-size: 2rem; /* نص أصغر على الموبايل */
+            }
+            .heart {
+                font-size: 1.5rem; /* قلوب أصغر */
+            }
+        }
+
+        /* للتوافق مع الأحجام الكبيرة (ديسكتوب) */
+        @media (min-width: 1200px) {
+            #text {
+                font-size: 4rem; /* نص أكبر على الشاشات الكبيرة */
+            }
+            .heart {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="text">I love Sandosa</div>
+    <div id="hearts-container"></div>
+
+    <script>
+        const container = document.getElementById('hearts-container');
+        const numHearts = 1000 ; // عدد القلوب (يمكن تغييره)
+
+        for (let i = 0; i < numHearts; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '♡'; // رمز القلب
+            heart.style.left = Math.random() * 100 + 'vw'; // موقع عشوائي أفقي
+            heart.style.animationDelay = Math.random() * 5 + 's'; // تأخير عشوائي للحركة
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; // سرعة عشوائية
+            container.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
